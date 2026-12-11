@@ -1,0 +1,83 @@
+@model IEnumerable<StudentMvcLab.Models.Student>
+
+@{
+    ViewData["Title"] = "Students";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Students</h2>
+
+    <a asp-action="Create" class="btn btn-primary">
+        + Add Student
+    </a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        No students found. Add one to get started.
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Program / Section</th>
+                    <th>Age</th>
+                    <th>Enrolled Courses</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var student in Model)
+                {
+                    <tr>
+                        <td>@student.Id</td>
+                        <td>@student.Name</td>
+                        <td>@student.Course</td>
+                        <td>@student.Age</td>
+                        <td>
+                            @if (!student.Enrollments.Any())
+                            {
+                                <span class="text-muted">None yet</span>
+                            }
+                            else
+                            {
+                                @foreach (var enrollment in student.Enrollments)
+                                {
+                                    <span class="badge bg-primary">
+                                        @enrollment.Course?.Title
+                                    </span>
+                                }
+                            }
+                        </td>
+                        <td class="text-end">
+                            <a asp-action="Edit"
+                               asp-route-id="@student.Id"
+                               class="btn btn-sm btn-outline-primary">
+                                Edit
+                            </a>
+
+                            <a asp-action="Details"
+                            asp-route-id="@student.Id"
+                            class="btn btn-sm btn-outline-info">
+                                Details
+                            </a>
+
+                            <a asp-action="Delete"
+                               asp-route-id="@student.Id"
+                               class="btn btn-sm btn-outline-danger">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

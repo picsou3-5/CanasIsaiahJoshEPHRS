@@ -485,3 +485,11 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Local SQLite databases and related files
+*.db
+*.db-shm
+*.db-wal
+
+# Editor settings
+.vscode/
